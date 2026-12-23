@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Add to <head> in main.hbs -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7FJWHDC0Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W7FJWHDC0Q');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+
+  <!-- FontAwesome (served locally at https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+  <!-- Your main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Page transitions */
+    .page { animation: pageIn .35s ease; transition: opacity .2s ease; }
+    .page.leaving { opacity: 0; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Current tab in the navbar */
+    .navbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+    /* Press feedback */
+    :is(.navbar a, .tab-btn, .btn, .btn-primary, .btn-secondary, .icon-btn, .contact-card, .badge, #theme-toggle):active { scale: .94; }
+
+    /* Click ripple */
+    .ripple {
+      position: fixed; z-index: 3000; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+      border-radius: 50%; border: 2px solid var(--accent, #0ea5e9);
+      pointer-events: none; animation: ripple .5s ease-out forwards;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page, .tab-content { animation: none !important; transition: none !important; }
+      .ripple { display: none; }
+    }
+  </style>
+<style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <div class="page">
+  <section id="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-content">
+    <p class="typewriter-tagline" id="tagline"></p>
+    <h1>Arianne Ranada</h1>
+    <p class="hero-role">Cyber Security Enthusiast</p>
+
+    <a href="works.html" class="btn">See My Works</a>
+
+    <!-- Icons just under the button -->
+    <div class="hero-socials">
+        <a href="https://github.com/Arianini" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/arianne-ranada" target="_blank" rel="noopener">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:ranadaarianne@gmail.com" target="_blank" rel="noopener">
+          <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Typewriter specific styles */
+.typewriter-tagline {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--accent);
+  margin-bottom: 1rem;
+  height: 1.5em; /* Fixed height to prevent layout shift */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.typewriter-tagline::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: var(--accent);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+</style>
+
+<script>
+// Typewriter effect for tagline
+document.addEventListener('DOMContentLoaded', function() {
+  const tagline = "Secure Tomorrow Today";
+  const element = document.getElementById('tagline');
+  let index = 0;
+  let isDeleting = false;
+  let isWaiting = false;
+  
+  function typeWriter() {
+    if (isWaiting) {
+      setTimeout(typeWriter, 1500); // Wait 2 seconds before starting over
+      isWaiting = false;
+      return;
+    }
+    
+    if (!isDeleting && index < tagline.length) {
+      // Typing forward
+      element.textContent = tagline.substring(0, index + 1);
+      index++;
+      setTimeout(typeWriter, 100); // Typing speed
+    } else if (!isDeleting && index === tagline.length) {
+      // Finished typing, wait then start deleting
+      isWaiting = true;
+      setTimeout(() => {
+        isDeleting = true;
+        typeWriter();
+      }, 2000); // Wait 2 seconds before deleting
+    } else if (isDeleting && index > 0) {
+      // Deleting
+      element.textContent = tagline.substring(0, index - 1);
+      index--;
+      setTimeout(typeWriter, 50); // Deleting speed (faster)
+    } else if (isDeleting && index === 0) {
+      // Finished deleting, start over
+      isDeleting = false;
+      setTimeout(typeWriter, 500); // Short pause before retyping
+    }
+  }
+  
+  // Start the typewriter effect
+  typeWriter();
+});
+</script>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const page = document.querySelector('.page');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      document.querySelectorAll('.navbar a').forEach(a => {
+        if (a.pathname === location.pathname.replace(/\/$/, '/index.html')) a.setAttribute('aria-current', 'page');
+      });
+
+      // Ripple where the person clicks a button or link
+      document.addEventListener('pointerdown', e => {
+        if (!e.target.closest('a, button, .badge, .skill-tag')) return;
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = e.clientX + 'px';
+        r.style.top = e.clientY + 'px';
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 500);
+      });
+
+      // Fade out before moving to another page on this site
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
+        if (a.pathname === location.pathname || calm.matches) return;
+        e.preventDefault();
+        page.classList.add('leaving');
+        setTimeout(() => { location.href = a.href; }, 200);
+      });
+
+      // Show the page again when returning with the Back button
+      window.addEventListener('pageshow', () => page.classList.remove('leaving'));
+    })();
+  </script>
+</body>
+</html>

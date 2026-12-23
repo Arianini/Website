@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Add to <head> in main.hbs -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7FJWHDC0Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W7FJWHDC0Q');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+
+  <!-- FontAwesome (served locally at https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+  <!-- Your main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Page transitions */
+    .page { animation: pageIn .35s ease; transition: opacity .2s ease; }
+    .page.leaving { opacity: 0; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Current tab in the navbar */
+    .navbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+    /* Press feedback */
+    :is(.navbar a, .tab-btn, .btn, .btn-primary, .btn-secondary, .icon-btn, .contact-card, .badge, #theme-toggle):active { scale: .94; }
+
+    /* Click ripple */
+    .ripple {
+      position: fixed; z-index: 3000; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+      border-radius: 50%; border: 2px solid var(--accent, #0ea5e9);
+      pointer-events: none; animation: ripple .5s ease-out forwards;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page, .tab-content { animation: none !important; transition: none !important; }
+      .ripple { display: none; }
+    }
+  </style>
+<style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <div class="page">
+  <section id="works">
+  <!-- Animated Heading -->
+  <h2 class="typewriter-heading">My Works</h2>
+
+  <!-- Project cards with enhanced styling -->
+    <div class="project-card-wrapper">
+      <div class="project-card">
+        <!-- Info panel -->
+        <div class="project-info">
+          <!-- Tech stack icons -->
+            <div class="project-tech-stack">
+                <div class="tech-icon" title="Python">
+                  <i class="fab fa-python"></i>
+                </div>
+                <div class="tech-icon" title="Cryptography">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <div class="tech-icon" title="Image Processing">
+                  <i class="fas fa-image"></i>
+                </div>
+                <div class="tech-icon" title="Security">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+            </div>
+          
+          <h3 class="project-title">Key-Based Pixel Manipulation for Image Encryption</h3>
+          <p class="project-desc">Advanced image encryption tool using pixel manipulation techniques to secure visual data with key-based algorithms.</p>
+          
+          <div class="project-links">
+              <a href="https://github.com/Arianini/_PRODIGY_CS_02" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub for Key-Based Pixel Manipulation for Image Encryption">
+                <i class="fab fa-github"></i>
+              </a>
+            
+              <a href="https://arianini.github.io/_PRODIGY_CS_02" target="_blank" rel="noopener" class="btn-primary">
+                Live Demo <i class="fas fa-external-link-alt"></i>
+              </a>
+          </div>
+        </div>
+        
+        <!-- Screenshot panel with optional video overlay -->
+        <div class="project-preview">
+          <img src="images/Image_Encryption.png" alt="Key-Based Pixel Manipulation for Image Encryption preview" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+    <div class="project-card-wrapper">
+      <div class="project-card">
+        <!-- Info panel -->
+        <div class="project-info">
+          <!-- Tech stack icons -->
+            <div class="project-tech-stack">
+                <div class="tech-icon" title="Python">
+                  <i class="fab fa-python"></i>
+                </div>
+                <div class="tech-icon" title="Encryption">
+                  <i class="fas fa-key"></i>
+                </div>
+                <div class="tech-icon" title="CLI">
+                  <i class="fas fa-terminal"></i>
+                </div>
+                <div class="tech-icon" title="Algorithms">
+                  <i class="fas fa-code"></i>
+                </div>
+            </div>
+          
+          <h3 class="project-title">Caesar Cipher</h3>
+          <p class="project-desc">Classic encryption algorithm implementation with modern interface for text encryption and decryption using shift cipher techniques.</p>
+          
+          <div class="project-links">
+              <a href="https://github.com/Arianini/_PRODIGY_CS_01" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub for Caesar Cipher">
+                <i class="fab fa-github"></i>
+              </a>
+            
+              <button class="btn-secondary" data-video="videos/caesarcypher.mp4" onclick="openDemoVideo(this)">
+                <i class="fas fa-play-circle"></i> Watch Demo
+              </button>
+          </div>
+        </div>
+        
+        <!-- Screenshot panel with optional video overlay -->
+        <div class="project-preview">
+          <img src="images/Caesar_Cypher.png" alt="Caesar Cipher preview" loading="lazy"/>
+              <button class="demo-video-btn" data-video="videos/caesarcypher.mp4" onclick="openDemoVideo(this)">
+                <i class="fas fa-play"></i> Play Demo
+              </button>
+        </div>
+      </div>
+    </div>
+    <div class="project-card-wrapper">
+      <div class="project-card">
+        <!-- Info panel -->
+        <div class="project-info">
+          <!-- Tech stack icons -->
+            <div class="project-tech-stack">
+                <div class="tech-icon" title="Python">
+                  <i class="fab fa-python"></i>
+                </div>
+                <div class="tech-icon" title="Input Capture">
+                  <i class="fas fa-keyboard"></i>
+                </div>
+                <div class="tech-icon" title="System APIs">
+                  <i class="fab fa-windows"></i>
+                </div>
+                <div class="tech-icon" title="Logging">
+                  <i class="fas fa-file-alt"></i>
+                </div>
+            </div>
+          
+          <h3 class="project-title">Keylogger</h3>
+          <p class="project-desc">Educational keystroke logging tool for security research and system monitoring with ethical usage guidelines.</p>
+          
+          <div class="project-links">
+              <a href="https://github.com/Arianini/_PRODIGY_CS_04" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub for Keylogger">
+                <i class="fab fa-github"></i>
+              </a>
+            
+              <button class="btn-secondary" data-video="videos/keylogger.mp4" onclick="openDemoVideo(this)">
+                <i class="fas fa-play-circle"></i> Watch Demo
+              </button>
+          </div>
+        </div>
+        
+        <!-- Screenshot panel with optional video overlay -->
+        <div class="project-preview">
+          <img src="images/keylogger.png" alt="Keylogger preview" loading="lazy"/>
+              <button class="demo-video-btn" data-video="videos/keylogger.mp4" onclick="openDemoVideo(this)">
+                <i class="fas fa-play"></i> Play Demo
+              </button>
+        </div>
+      </div>
+    </div>
+    <div class="project-card-wrapper">
+      <div class="project-card">
+        <!-- Info panel -->
+        <div class="project-info">
+          <!-- Tech stack icons -->
+            <div class="project-tech-stack">
+                <div class="tech-icon" title="JavaScript">
+                  <i class="fab fa-js"></i>
+                </div>
+                <div class="tech-icon" title="HTML5">
+                  <i class="fab fa-html5"></i>
+                </div>
+                <div class="tech-icon" title="CSS3">
+                  <i class="fab fa-css3"></i>
+                </div>
+                <div class="tech-icon" title="Validation">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+          
+          <h3 class="project-title">Password Complexity Checker</h3>
+          <p class="project-desc">Robust password strength analyzer that evaluates and provides feedback on password security using multiple complexity metrics.</p>
+          
+          <div class="project-links">
+              <a href="https://github.com/Arianini/_PRODIGY_CS_03" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub for Password Complexity Checker">
+                <i class="fab fa-github"></i>
+              </a>
+            
+              <a href="https://arianini.github.io/_PRODIGY_CS_03" target="_blank" rel="noopener" class="btn-primary">
+                Live Demo <i class="fas fa-external-link-alt"></i>
+              </a>
+          </div>
+        </div>
+        
+        <!-- Screenshot panel with optional video overlay -->
+        <div class="project-preview">
+          <img src="images/Password_Complexity_Checker.png" alt="Password Complexity Checker preview" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeVideoModal()">&times;</span>
+    <video id="demoVideo" controls style="width: 100%; max-width: 900px;">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<style>
+/* Modal styles */
+.modal {
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  position: relative;
+  padding: 20px;
+  max-width: 90vw;
+  max-height: 90vh;
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+  position: absolute;
+  right: 10px;
+  top: -10px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+video {
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+</style>
+
+<script>
+function openDemoVideo(button) {
+  const videoSrc = button.getAttribute('data-video');
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('demoVideo');
+  
+  if (videoSrc) {
+    video.src = videoSrc;
+    modal.style.display = 'flex';
+    // Small delay to ensure video is loaded
+    setTimeout(() => {
+      video.play().catch(err => {
+        console.log("Auto-play prevented:", err);
+        // If autoplay fails, user can click play manually
+      });
+    }, 100);
+  }
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById('videoModal');
+  const video = document.getElementById('demoVideo');
+  video.pause();
+  video.src = '';
+  modal.style.display = 'none';
+}
+
+// Close modal on outside click
+window.addEventListener('click', function(event) {
+  const modal = document.getElementById('videoModal');
+  if (event.target == modal) {
+    closeVideoModal();
+  }
+});
+
+// Close modal on ESC key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeVideoModal();
+  }
+});
+</script>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const page = document.querySelector('.page');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      document.querySelectorAll('.navbar a').forEach(a => {
+        if (a.pathname === location.pathname.replace(/\/$/, '/index.html')) a.setAttribute('aria-current', 'page');
+      });
+
+      // Ripple where the person clicks a button or link
+      document.addEventListener('pointerdown', e => {
+        if (!e.target.closest('a, button, .badge, .skill-tag')) return;
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = e.clientX + 'px';
+        r.style.top = e.clientY + 'px';
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 500);
+      });
+
+      // Fade out before moving to another page on this site
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
+        if (a.pathname === location.pathname || calm.matches) return;
+        e.preventDefault();
+        page.classList.add('leaving');
+        setTimeout(() => { location.href = a.href; }, 200);
+      });
+
+      // Show the page again when returning with the Back button
+      window.addEventListener('pageshow', () => page.classList.remove('leaving'));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Add to <head> in main.hbs -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7FJWHDC0Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W7FJWHDC0Q');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+
+  <!-- FontAwesome (served locally at https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+  <!-- Your main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Page transitions */
+    .page { animation: pageIn .35s ease; transition: opacity .2s ease; }
+    .page.leaving { opacity: 0; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Current tab in the navbar */
+    .navbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+    /* Press feedback */
+    :is(.navbar a, .tab-btn, .btn, .btn-primary, .btn-secondary, .icon-btn, .contact-card, .badge, #theme-toggle):active { scale: .94; }
+
+    /* Click ripple */
+    .ripple {
+      position: fixed; z-index: 3000; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+      border-radius: 50%; border: 2px solid var(--accent, #0ea5e9);
+      pointer-events: none; animation: ripple .5s ease-out forwards;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page, .tab-content { animation: none !important; transition: none !important; }
+      .ripple { display: none; }
+    }
+  </style>
+<style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="works.html">Works</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <div class="page">
+  <section id="about">
+  <div class="about-wrapper">
+    <!-- Hero Section with Profile -->
+    <div class="about-hero">
+      <h1 class="about-name">Arianne Ranada</h1>
+      <h2 class="about-title">Aspiring Network Engineer</h2>
+      
+      <!-- Professional Summary -->
+      <div class="about-summary">
+        Passionate and results-driven Computer Science student specializing in Network Information Security. 
+        Experienced in coordinating operations with international teams and supporting process improvement initiatives. 
+        Eager to apply analytical, problem-solving, and leadership skills in a global IT environment.
+      </div>
+
+      <!-- Certification Badges -->
+      <div class="certification-badges">
+        <div class="badge" data-tooltip="CompTIA Security+">
+          <i class="fas fa-user-shield"></i>
+          <span>Security+</span>
+          <div class="badge-label">CompTIA Security+</div>
+        </div>
+        <div class="badge" data-tooltip="ISC2 Certified in Cybersecurity">
+          <i class="fas fa-shield-alt"></i>
+          <span>ISC2 CC</span>
+          <div class="badge-label">Certified in Cybersecurity</div>
+        </div>
+        <div class="badge" data-tooltip="Computer Systems Servicing NC II">
+          <i class="fas fa-server"></i>
+          <span>CSS NC II</span>
+          <div class="badge-label">Computer Systems Servicing</div>
+        </div>
+        <div class="badge" data-tooltip="Civil Service Professional">
+          <i class="fas fa-award"></i>
+          <span>CSE</span>
+          <div class="badge-label">Civil Service Professional</div>
+        </div>
+        <div class="badge" data-tooltip="Programming (Java) NC III">
+          <i class="fab fa-java"></i>
+          <span>Java NC III</span>
+          <div class="badge-label">Programming</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="about-tabs">
+      <button class="tab-btn active" onclick="showTab('experience', this)">Experience</button>
+      <button class="tab-btn" onclick="showTab('education', this)">Education</button>
+      <button class="tab-btn" onclick="showTab('skills', this)">Skills</button>
+      <button class="tab-btn" onclick="showTab('contact', this)">Contact</button>
+    </div>
+
+    <!-- Experience Timeline -->
+    <div id="experience" class="tab-content active">
+      <h2 class="section-header">Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item active">
+          <div class="timeline-date">Jul 2026 - Present</div>
+          <div class="timeline-content">
+            <div class="company-logo">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h3 class="timeline-title">RT&amp;Co. Cybersecurity</h3>
+            <h4 class="timeline-role">Security Engineer (SOC Assignment)</h4>
+            <ul class="timeline-points">
+              <li>Perform security monitoring, alert triage, incident investigations, and threat hunting across endpoint, network, identity, and email environments using SIEM and EDR platforms</li>
+              <li>Develop and tune detection rules, custom queries, dashboards, and security baselines</li>
+              <li>Map incidents to MITRE ATT&amp;CK, recommend remediation, and coordinate with client IT teams on resolution and reporting</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item ">
+          <div class="timeline-date">May 2026 - Jun 2026</div>
+          <div class="timeline-content">
+            <div class="company-logo">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3 class="timeline-title">RT&amp;Co. Cybersecurity</h3>
+            <h4 class="timeline-role">Cybersecurity Intern</h4>
+            <ul class="timeline-points">
+              <li>Completed a cybersecurity internship before moving into the current SOC role</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item ">
+          <div class="timeline-date">May 2025 - Jun 2025</div>
+          <div class="timeline-content">
+            <div class="company-logo">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="timeline-title">Prodigy Infotech</h3>
+            <h4 class="timeline-role">Cybersecurity Intern</h4>
+            <ul class="timeline-points">
+              <li>Developed network security and encryption mini-projects to detect and mitigate potential threats</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item ">
+          <div class="timeline-date">Jul 2022 - Mar 2026</div>
+          <div class="timeline-content">
+            <div class="company-logo">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="timeline-title">Timeless Tree Weddings</h3>
+            <h4 class="timeline-role">Operations Coordinator</h4>
+            <ul class="timeline-points">
+              <li>Streamlined hiring and logistics workflows by maintaining accurate delivery and operations logs using data tracking tools</li>
+              <li>Collaborated with cross-functional teams to ensure smooth service delivery across departments</li>
+              <li>Provided email-based customer and technical support, maintaining service quality and data accuracy</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item ">
+          <div class="timeline-date">Jun 2021 - June 2022</div>
+          <div class="timeline-content">
+            <div class="company-logo">
+                <i class="fas fa-bullhorn"></i>
+            </div>
+            <h3 class="timeline-title">Lurvz US</h3>
+            <h4 class="timeline-role">Marketing Assistant</h4>
+            <ul class="timeline-points">
+              <li>Designed and managed digital campaigns through data-driven email marketing tools</li>
+              <li>Coordinated with overseas suppliers to optimize procurement and delivery schedules</li>
+              <li>Created marketing visuals and content using Canva and Adobe Photoshop to support brand engagement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Timeline -->
+    <div id="education" class="tab-content">
+      <h2 class="section-header">Education</h2>
+      <div class="timeline">
+        <div class="timeline-item active">
+          <div class="timeline-date">2022 - 2026</div>
+          <div class="timeline-content">
+            <div class="school-logo">
+              <i class="fas fa-university"></i>
+            </div>
+            <h3 class="timeline-title">De La Salle University Manila</h3>
+            <h4 class="timeline-role">BS Computer Science, Major in Network Information Security</h4>
+            <p class="timeline-desc">Currently studying foundational courses related to Cybersecurity such as 
+              <span class="course-highlight">Network & Offensive/Defensive Security</span>, 
+              <span class="course-highlight">Secure Web Development</span>, 
+              <span class="course-highlight">Computer Networks</span>, and 
+              <span class="course-highlight">Data Structures & Algorithms</span>.</p>
+            <div class="achievement-badge">
+              <i class="fas fa-trophy"></i> 2022 DOST-SEI Scholar
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div id="skills" class="tab-content">
+      <h2 class="section-header">Skills & Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Technical Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">Git</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Encryption Protocols</span>
+            <span class="skill-tag">Network Monitoring</span>
+            <span class="skill-tag">Threat Detection</span>
+            <span class="skill-tag">Security Auditing</span>
+            <span class="skill-tag">Penetration Testing</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-users"></i> Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Analytical Thinking</span>
+            <span class="skill-tag">Collaboration</span>
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Adaptability</span>
+            <span class="skill-tag">Problem-solving</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-language"></i> Languages</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">English</span>
+            <span class="skill-tag">Filipino</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div id="contact" class="tab-content">
+      <h2 class="section-header">Let's Connect</h2>
+      <div class="contact-grid">
+        <a href="https://github.com/Arianini" class="contact-card" target="_blank">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/arianne-ranada" class="contact-card" target="_blank">
+          <i class="fab fa-linkedin"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a href="mailto:arianneranada58@gmail.com" class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* About Section Visual Styles */
+#about {
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding: 2rem;
+  background: transparent;
+}
+
+.about-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-hero {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.about-name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-title {
+  font-size: 1.5rem;
+  color: var(--text);
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.about-summary {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem 2rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--card-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.about-tagline {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.passion {
+  color: #0ea5e9;
+  font-weight: 600;
+}
+
+.excellence {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Certification Badges */
+.certification-badges {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.badge {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background: var(--card-bg);
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.badge:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,122,204,0.3);
+  border-color: #0ea5e9;
+}
+
+.badge i {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.badge span {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.badge-label {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.badge:hover .badge-label {
+  opacity: 1;
+}
+
+/* Tabs */
+.about-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.tab-btn:hover {
+  opacity: 1;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1.05rem;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+.tab-content {
+  display: none;
+  animation: tabIn 0.35s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes tabIn {
+  from { opacity: 0; transform: translateX(var(--from, 0px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.section-header {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text);
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 2rem 0;
+  width: 50%;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.timeline-item.active,
+.timeline-item:hover {
+  opacity: 1;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+  padding-right: 4rem;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+  padding-left: 4rem;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: all 0.3s;
+}
+
+.timeline-item:nth-child(odd)::after {
+  right: -10px;
+}
+
+.timeline-item:nth-child(even)::after {
+  left: -10px;
+}
+
+.timeline-item:hover::after {
+  transform: translateY(-50%) scale(1.5);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.timeline-date {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.timeline-content {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.timeline-item:hover .timeline-content {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.company-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.timeline-item:nth-child(odd) .company-logo {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.timeline-item:nth-child(even) .company-logo {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.timeline-title {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-role {
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.timeline-points {
+  list-style: none;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.timeline-item:nth-child(odd) .timeline-points {
+  text-align: left;
+}
+
+.timeline-points li {
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline-points li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.school-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  border-radius: 50%;
+  font-size: 2rem;
+  color: white;
+}
+
+.timeline-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.course-highlight {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.achievement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.skill-category {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.skill-category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.skill-category h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.skill-category h3 i {
+  color: var(--accent);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-tag {
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.skill-tag:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 30px rgba(0,122,204,0.3);
+}
+
+.contact-card i {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.contact-card span {
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-summary {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .certification-badges {
+    gap: 1rem;
+  }
+  
+  .badge {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .about-tabs {
+    flex-wrap: wrap;
+  }
+  
+  .timeline::before {
+    left: 30px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 4rem !important;
+    padding-right: 1rem !important;
+    text-align: left !important;
+  }
+  
+  .timeline-item::after {
+    left: 20px !important;
+    right: auto !important;
+  }
+  
+  .company-logo,
+  .school-logo {
+    margin: 0 0 1rem 0 !important;
+  }
+  
+  .timeline-points {
+    text-align: left !important;
+  }
+}
+</style>
+
+<script>
+// Tab functionality
+function showTab(tabName, button) {
+  // Slide from the side that matches the direction of travel
+  const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+  const current = buttons.findIndex(btn => btn.classList.contains('active'));
+  const next = buttons.indexOf(button);
+  if (next === current) return;
+  document.getElementById(tabName).style.setProperty('--from', next > current ? '40px' : '-40px');
+
+  // Hide all tabs
+  document.querySelectorAll('.tab-content').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Remove active from all buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Show selected tab
+  document.getElementById(tabName).classList.add('active');
+  
+  // Activate clicked button
+  button.classList.add('active');
+}
+
+// Timeline hover effect
+document.addEventListener('DOMContentLoaded', function() {
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  
+  timelineItems.forEach(item => {
+    item.addEventListener('mouseenter', function() {
+      timelineItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.style.opacity = '0.3';
+        }
+      });
+    });
+    
+    item.addEventListener('mouseleave', function() {
+      timelineItems.forEach(otherItem => {
+        otherItem.style.opacity = '';
+      });
+    });
+  });
+});
+</script>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const page = document.querySelector('.page');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      document.querySelectorAll('.navbar a').forEach(a => {
+        if (a.pathname === location.pathname.replace(/\/$/, '/index.html')) a.setAttribute('aria-current', 'page');
+      });
+
+      // Ripple where the person clicks a button or link
+      document.addEventListener('pointerdown', e => {
+        if (!e.target.closest('a, button, .badge, .skill-tag')) return;
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = e.clientX + 'px';
+        r.style.top = e.clientY + 'px';
+        document.body.appendChild(r);
+        setTimeout(() => r.remove(), 500);
+      });
+
+      // Fade out before moving to another page on this site
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
+        if (a.pathname === location.pathname || calm.matches) return;
+        e.preventDefault();
+        page.classList.add('leaving');
+        setTimeout(() => { location.href = a.href; }, 200);
+      });
+
+      // Show the page again when returning with the Back button
+      window.addEventListener('pageshow', () => page.classList.remove('leaving'));
+    })();
+  </script>
+</body>
+</html>
