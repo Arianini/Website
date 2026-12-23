@@ -50,6 +50,8 @@
   </style>
 <style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/effects.css">
+  <script>try{if(sessionStorage.getItem("wipe"))document.documentElement.classList.add("arriving")}catch(e){}</script>
 </head>
 <body>
 
@@ -70,7 +72,7 @@
   <div class="hero-content">
     <p class="typewriter-tagline" id="tagline"></p>
     <h1>Arianne Ranada</h1>
-    <p class="hero-role">Cyber Security Enthusiast</p>
+    <p class="hero-role">Security Engineer | SOC Operations</p>
 
     <a href="works.html" class="btn">See My Works</a>
 
@@ -186,20 +188,8 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => r.remove(), 500);
       });
 
-      // Fade out before moving to another page on this site
-      document.addEventListener('click', e => {
-        const a = e.target.closest('a[href]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
-        if (a.pathname === location.pathname || calm.matches) return;
-        e.preventDefault();
-        page.classList.add('leaving');
-        setTimeout(() => { location.href = a.href; }, 200);
-      });
-
-      // Show the page again when returning with the Back button
-      window.addEventListener('pageshow', () => page.classList.remove('leaving'));
     })();
   </script>
+  <script src="js/effects.js"></script>
 </body>
 </html>

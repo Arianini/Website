@@ -50,6 +50,8 @@
   </style>
 <style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+  <link rel="stylesheet" href="css/effects.css">
+  <script>try{if(sessionStorage.getItem("wipe"))document.documentElement.classList.add("arriving")}catch(e){}</script>
 </head>
 <body>
 
@@ -70,42 +72,41 @@
     <!-- Hero Section with Profile -->
     <div class="about-hero">
       <h1 class="about-name">Arianne Ranada</h1>
-      <h2 class="about-title">Aspiring Network Engineer</h2>
+      <h2 class="about-title">Security Engineer | SOC Operations</h2>
       
       <!-- Professional Summary -->
       <div class="about-summary">
-        Passionate and results-driven Computer Science student specializing in Network Information Security. 
-        Experienced in coordinating operations with international teams and supporting process improvement initiatives. 
-        Eager to apply analytical, problem-solving, and leadership skills in a global IT environment.
+        Security Engineer with hands-on experience in SOC monitoring, incident investigation, threat hunting, and
+        detection rule development. Experienced in analyzing endpoint, firewall, identity, and email security telemetry
+        using SIEM and EDR tools.
       </div>
 
       <!-- Certification Badges -->
-      <div class="certification-badges">
-        <div class="badge" data-tooltip="CompTIA Security+">
-          <i class="fas fa-user-shield"></i>
-          <span>Security+</span>
-          <div class="badge-label">CompTIA Security+</div>
-        </div>
-        <div class="badge" data-tooltip="ISC2 Certified in Cybersecurity">
-          <i class="fas fa-shield-alt"></i>
-          <span>ISC2 CC</span>
-          <div class="badge-label">Certified in Cybersecurity</div>
-        </div>
-        <div class="badge" data-tooltip="Computer Systems Servicing NC II">
-          <i class="fas fa-server"></i>
-          <span>CSS NC II</span>
-          <div class="badge-label">Computer Systems Servicing</div>
-        </div>
-        <div class="badge" data-tooltip="Civil Service Professional">
-          <i class="fas fa-award"></i>
-          <span>CSE</span>
-          <div class="badge-label">Civil Service Professional</div>
-        </div>
-        <div class="badge" data-tooltip="Programming (Java) NC III">
-          <i class="fab fa-java"></i>
-          <span>Java NC III</span>
-          <div class="badge-label">Programming</div>
-        </div>
+      <div class="cert-grid">
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/aws-ai.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fab fa-aws"></i></div>
+          <figcaption>AWS Certified AI Practitioner</figcaption>
+        </figure>
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/security-plus.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fas fa-user-shield"></i></div>
+          <figcaption>CompTIA Security+</figcaption>
+        </figure>
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/isc2-cc.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fas fa-shield-alt"></i></div>
+          <figcaption>ISC2 Certified in Cybersecurity</figcaption>
+        </figure>
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/css-nc2.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fas fa-server"></i></div>
+          <figcaption>Computer Systems Servicing NC II</figcaption>
+        </figure>
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/cse.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fas fa-award"></i></div>
+          <figcaption>Civil Service Eligibility (Professional)</figcaption>
+        </figure>
+        <figure class="cert">
+          <div class="cert-logo"><img src="images/certs/java-nc3.png" alt="" onerror="this.parentNode.classList.add('no-logo');this.remove()"><i class="fab fa-java"></i></div>
+          <figcaption>Programming (Java) NC III</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -207,7 +208,7 @@
             </div>
             <h3 class="timeline-title">De La Salle University Manila</h3>
             <h4 class="timeline-role">BS Computer Science, Major in Network Information Security</h4>
-            <p class="timeline-desc">Currently studying foundational courses related to Cybersecurity such as 
+            <p class="timeline-desc">Relevant coursework includes 
               <span class="course-highlight">Network & Offensive/Defensive Security</span>, 
               <span class="course-highlight">Secure Web Development</span>, 
               <span class="course-highlight">Computer Networks</span>, and 
@@ -225,26 +226,59 @@
       <h2 class="section-header">Skills & Expertise</h2>
       <div class="skills-grid">
         <div class="skill-category">
-          <h3><i class="fas fa-code"></i> Technical Skills</h3>
+          <h3><i class="fas fa-tools"></i> Platforms &amp; Tools</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">HTML/CSS</span>
-            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Wazuh SIEM</span>
+            <span class="skill-tag">CrowdStrike Falcon</span>
             <span class="skill-tag">Wireshark</span>
-            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Sophos Central</span>
+            <span class="skill-tag">Microsoft Defender for Office 365</span>
+            <span class="skill-tag">Microsoft Entra ID</span>
           </div>
         </div>
 
         <div class="skill-category">
-          <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+          <h3><i class="fas fa-shield-alt"></i> Security Operations</h3>
           <div class="skill-tags">
-            <span class="skill-tag">Encryption Protocols</span>
-            <span class="skill-tag">Network Monitoring</span>
-            <span class="skill-tag">Threat Detection</span>
-            <span class="skill-tag">Security Auditing</span>
-            <span class="skill-tag">Penetration Testing</span>
+            <span class="skill-tag">Alert Triage</span>
+            <span class="skill-tag">Incident Investigation</span>
+            <span class="skill-tag">Threat Hunting</span>
+            <span class="skill-tag">IOC Analysis</span>
+            <span class="skill-tag">Log Correlation</span>
+            <span class="skill-tag">MITRE ATT&amp;CK</span>
+            <span class="skill-tag">Detection Tuning</span>
+            <span class="skill-tag">Security Baselining</span>
+            <span class="skill-tag">Dashboard Development</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-network-wired"></i> Networking &amp; Systems</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Firewall Log Analysis</span>
+            <span class="skill-tag">TCP/IP</span>
+            <span class="skill-tag">DNS</span>
+            <span class="skill-tag">VPN</span>
+            <span class="skill-tag">NAT</span>
+            <span class="skill-tag">Windows</span>
+            <span class="skill-tag">Linux CLI</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Querying &amp; Programming</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SIEM Queries</span>
+            <span class="skill-tag">CrowdStrike LogScale (CQL)</span>
+            <span class="skill-tag">Regex</span>
+            <span class="skill-tag">JSON</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Git</span>
           </div>
         </div>
 
@@ -882,20 +916,8 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => r.remove(), 500);
       });
 
-      // Fade out before moving to another page on this site
-      document.addEventListener('click', e => {
-        const a = e.target.closest('a[href]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (a.target === '_blank' || a.hasAttribute('download') || a.origin !== location.origin) return;
-        if (a.pathname === location.pathname || calm.matches) return;
-        e.preventDefault();
-        page.classList.add('leaving');
-        setTimeout(() => { location.href = a.href; }, 200);
-      });
-
-      // Show the page again when returning with the Back button
-      window.addEventListener('pageshow', () => page.classList.remove('leaving'));
     })();
   </script>
+  <script src="js/effects.js"></script>
 </body>
 </html>
