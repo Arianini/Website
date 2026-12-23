@@ -21,7 +21,7 @@
   rel="stylesheet"
 />
   <!-- Your main stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 
   <style>
     /* Page transitions */
@@ -50,8 +50,16 @@
   </style>
 <style>html{background:#0f172a}html[data-theme="light"]{background:#e2e8f0}</style>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
-  <link rel="stylesheet" href="css/effects.css">
-  <script>try{if(sessionStorage.getItem("wipe"))document.documentElement.classList.add("arriving")}catch(e){}</script>
+  <link rel="stylesheet" href="css/effects.css?v=4">
+  <script>
+    // Slide the other way when going back towards Home
+    addEventListener('pagereveal', e => {
+      const nav = window.navigation && navigation.activation;
+      if (!e.viewTransition || !e.viewTransition.types || !nav || !nav.from) return;
+      const rank = url => Math.max(['index.html', 'works.html', 'about.html'].indexOf(new URL(url).pathname.split('/').pop()), 0);
+      if (rank(nav.entry.url) < rank(nav.from.url)) e.viewTransition.types.add('back');
+    });
+  </script>
 </head>
 <body>
 
@@ -918,6 +926,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     })();
   </script>
-  <script src="js/effects.js"></script>
+  <script src="js/effects.js?v=4"></script>
 </body>
 </html>
