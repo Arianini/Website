@@ -1,11 +1,11 @@
 /* Certification cards: same size and layout for every certificate */
 .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1.25rem; max-width: 900px; margin: 2rem auto; }
 .cert { text-align: center; }
-.cert-logo { width: 120px; height: 120px; margin: 0 auto .6rem; padding: 12px; display: grid; place-items: center; background: #fff; border-radius: 16px; transition: transform .25s; }
+.cert-logo { width: 120px; height: 120px; margin: 0 auto .6rem; padding: 14px; display: grid; place-items: center; background: var(--card-bg); border: 2px solid var(--accent); border-radius: 16px; transition: transform .25s; }
 .cert:hover .cert-logo { transform: translateY(-6px); }
-.cert-logo img { max-width: 100%; max-height: 96px; object-fit: contain; }
-.cert-logo i { display: none; font-size: 3rem; color: #0369a1; }
-.cert-logo.no-logo i { display: block; }
+.cert-logo img { width: 100%; height: 88px; object-fit: contain; }
+.monogram { font-weight: 700; font-size: 1.4rem; color: var(--text); line-height: 1.2; }
+.monogram small { display: block; font-size: .8rem; color: var(--accent); }
 .cert figcaption { font-size: .85rem; font-weight: 600; line-height: 1.35; color: var(--text); }
 
 /* Page transition: the old page drifts out while the new one glides in */
@@ -20,16 +20,12 @@
 @keyframes leave { to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -60px)); } }
 @keyframes enter { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 90px)); } }
 
-/* Threat-hunting reticle that follows the cursor and locks on to clickable items */
-.reticle { position: fixed; left: 0; top: 0; z-index: 3500; pointer-events: none; opacity: 0; transition: opacity .3s;
-  --c: #0ea5e9; filter: drop-shadow(0 0 6px var(--c));
-  background:
-    linear-gradient(var(--c) 0 0) left top / 16px 2px, linear-gradient(var(--c) 0 0) left top / 2px 16px,
-    linear-gradient(var(--c) 0 0) right top / 16px 2px, linear-gradient(var(--c) 0 0) right top / 2px 16px,
-    linear-gradient(var(--c) 0 0) left bottom / 16px 2px, linear-gradient(var(--c) 0 0) left bottom / 2px 16px,
-    linear-gradient(var(--c) 0 0) right bottom / 16px 2px, linear-gradient(var(--c) 0 0) right bottom / 2px 16px;
-  background-repeat: no-repeat; }
-.reticle::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: conic-gradient(transparent 70%, rgba(14,165,233,.45)); animation: sweep 2.4s linear infinite; }
-.reticle.locked::before { display: none; }
-.reticle span { position: absolute; top: 100%; left: 0; margin-top: 4px; font: 700 11px 'Courier Prime', monospace; color: var(--c); white-space: nowrap; }
-@keyframes sweep { to { transform: rotate(1turn); } }
+/* Shield buddy that floats along beside the cursor */
+.buddy { position: fixed; left: 0; top: 0; z-index: 3500; width: 52px; height: 58px; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.buddy svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 10px rgba(14,165,233,.6)); animation: bob 1.8s ease-in-out infinite; }
+.buddy .eyes ellipse { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+.buddy .happy, .buddy.excited .eyes { display: none; }
+.buddy.excited .happy { display: inline; }
+.buddy.excited svg { animation-duration: .5s; }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }

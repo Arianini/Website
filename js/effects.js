@@ -2,32 +2,32 @@
   const root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
 
-  document.body.insertAdjacentHTML('beforeend', '<div class="reticle" aria-hidden="true"><span></span></div>');
-  const box = document.body.lastElementChild;
-  const label = box.firstElementChild;
-  let mx = 0, my = 0, target = null, started = false;
-  const now = { x: 0, y: 0, w: 56, h: 56 };
+  document.body.insertAdjacentHTML('beforeend', `<div class="buddy" aria-hidden="true"><svg viewBox="0 0 52 58">
+    <path d="M26 2 49 11v18c0 14-10 23-23 27C13 52 3 43 3 29V11z" fill="#38bdf8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <g class="eyes" fill="#0f172a"><ellipse cx="18" cy="24" rx="3.5" ry="5"/><ellipse cx="34" cy="24" rx="3.5" ry="5"/></g>
+    <path class="happy" d="M13 26q5-8 10 0M29 26q5-8 10 0" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12" cy="33" r="3.5" fill="#f9a8d4"/><circle cx="40" cy="33" r="3.5" fill="#f9a8d4"/>
+    <path d="M21 35q5 6 10 0" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+  </svg></div>`);
+  const buddy = document.body.lastElementChild;
+  const eyes = buddy.querySelector('.eyes');
+  let mx = 0, my = 0, x = 0, y = 0, started = false;
 
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY;
-    target = e.target.closest('a, button, .cert, .skill-tag');
-    if (!started) { started = true; now.x = mx; now.y = my; requestAnimationFrame(follow); }
-    box.style.opacity = 1;
+    buddy.classList.toggle('excited', !!e.target.closest('a, button, .cert'));
+    if (!started) { started = true; x = mx + 40; y = my + 30; requestAnimationFrame(follow); }
+    buddy.style.opacity = 1;
   });
-  root.addEventListener('mouseleave', () => { box.style.opacity = 0; });
+  root.addEventListener('mouseleave', () => { buddy.style.opacity = 0; });
 
   function follow() {
-    let goal = { x: mx, y: my, w: 56, h: 56 };
-    if (target && target.isConnected && target.matches(':hover')) {
-      const r = target.getBoundingClientRect();
-      goal = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width + 20, h: r.height + 16 };
-    } else { target = null; }
-    for (const k in now) now[k] += (goal[k] - now[k]) * 0.16;
-    box.classList.toggle('locked', !!target);
-    label.textContent = target ? 'TARGET LOCKED' : 'SCANNING';
-    box.style.width = now.w + 'px';
-    box.style.height = now.h + 'px';
-    box.style.transform = `translate(${now.x - now.w / 2}px, ${now.y - now.h / 2}px)`;
+    // Float below and to the right so it never covers what is being clicked
+    x += (mx + 24 - x) * 0.09;
+    y += (my + 24 - y) * 0.09;
+    buddy.style.transform = `translate(${x}px, ${y}px)`;
+    const look = v => Math.max(-3, Math.min(3, v / 20));
+    eyes.setAttribute('transform', `translate(${look(mx - x - 26)} ${look(my - y - 29)})`);
     requestAnimationFrame(follow);
   }
 })();
