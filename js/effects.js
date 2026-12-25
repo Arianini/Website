@@ -1,3 +1,27 @@
+/* Page transitions */
+(function () {
+  const root = document.documentElement;
+  const order = ['index.html', 'works.html', 'about.html'];
+  const rank = path => order.indexOf(path.split('/').pop() || 'index.html');
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const to = rank(a.pathname), from = rank(location.pathname);
+    if (a.target === '_blank' || a.host !== location.host || to < 0 || to === from) return;
+    e.preventDefault();
+    const dir = to > from ? '1' : '-1';
+    try { sessionStorage.setItem('dir', dir); } catch (err) {}
+    root.dataset.dir = dir;
+    root.classList.add('leaving');
+    setTimeout(() => { location.href = a.href; }, 260);
+  });
+
+  // Show the page again when returning with the Back button
+  addEventListener('pageshow', () => root.classList.remove('leaving'));
+})();
+
+/* Shield buddy (mouse only) */
 (function () {
   const root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
