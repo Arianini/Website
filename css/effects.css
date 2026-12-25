@@ -8,17 +8,14 @@
 .monogram small { display: block; font-size: .8rem; color: var(--accent); }
 .cert figcaption { font-size: .85rem; font-weight: 600; line-height: 1.35; color: var(--text); }
 
-/* Page transition: the old page drifts out while the new one glides in */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: leave .5s ease both; }
-  ::view-transition-new(root) { animation: enter .7s cubic-bezier(.22,1,.36,1) .1s both; }
-  html:active-view-transition-type(back) { --dir: -1; }
-  .navbar { view-transition-name: navbar; }
-}
-@supports (view-transition-name: none) { .page { animation: none; } }
-@keyframes leave { to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -60px)); } }
-@keyframes enter { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 90px)); } }
+/* Page transition: works in every browser. Only the content moves, the background stays put */
+.page { animation: none; }
+.hero-content, #works > :not(style, script), .about-wrapper { animation: enter .7s cubic-bezier(.22,1,.36,1) backwards; transition: opacity .25s ease, translate .25s ease; }
+html.leaving :is(.hero-content, #works > :not(style, script), .about-wrapper) { opacity: 0; translate: calc(var(--dir, 1) * -50px) 0; }
+html[data-dir="-1"] { --dir: -1; }
+@keyframes enter { from { opacity: 0; translate: calc(var(--dir, 1) * 70px) 0; } }
+/* People who turn animations off on their device get a soft fade without movement */
+@media (prefers-reduced-motion: reduce) { html { --dir: 0 !important; } }
 
 /* Shield buddy that floats along beside the cursor */
 .buddy { position: fixed; left: 0; top: 0; z-index: 3500; width: 52px; height: 58px; pointer-events: none; opacity: 0; transition: opacity .3s; }
@@ -29,3 +26,28 @@
 .buddy.excited svg { animation-duration: .5s; }
 @keyframes bob { 50% { transform: translateY(-7px) rotate(4deg); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+/* Phones and small tablets */
+html .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+@media (hover: none) { html .demo-video-btn { opacity: 1; padding: .7rem 1.2rem; font-size: .95rem; } }
+@media (max-width: 768px) {
+  html section, html #works { padding: 4.5rem 1rem 2rem; }
+  html #hero { width: 100%; height: 100vh; height: 100svh; padding: 0; }
+  html #about { padding: 3.5rem 1rem 2rem; }
+  html .about-hero { padding: 1.5rem 0; }
+  html .about-name { font-size: clamp(2rem, 10vw, 3rem); }
+  html .about-title { font-size: 1.15rem; }
+  html .about-tabs { gap: 0; justify-content: space-between; flex-wrap: nowrap; }
+  html .tab-btn { font-size: .9rem; padding: .5rem .4rem; }
+  html .section-header, html .typewriter-heading { font-size: 1.8rem; margin-bottom: 1.5rem; }
+  html .cert-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1rem .5rem; }
+  html .cert-logo { width: 92px; height: 92px; padding: 10px; }
+  html .cert-logo img { height: 66px; }
+  html .timeline::before { left: 8px; }
+  html .timeline-item { padding-left: 2.2rem !important; padding-right: 0 !important; opacity: 1; }
+  html .timeline-item::after { left: 0 !important; width: 16px; height: 16px; }
+  html .timeline-content, html .skill-category { padding: 1.25rem; }
+  html .project-preview { flex: none; height: 220px; min-height: 0; }
+  html .project-info { padding: 1.25rem; }
+  html .project-title { font-size: 1.35rem; }
+}
